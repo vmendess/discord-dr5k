@@ -30,6 +30,6 @@ module.exports = async (req, res) => {
     return res.status(200).send({ ok: true });
   } catch (e) {
     console.error('[cargo]', usuario, e.message); // aparece em Vercel → Logs
-    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.' });
+    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.', motivo: e.message.slice(0, 300) }); // TEMP diagnóstico
   }
 };
