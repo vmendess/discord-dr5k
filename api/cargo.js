@@ -17,8 +17,9 @@ module.exports = async (req, res) => {
   try {
     // ponytail: pega o primeiro servidor do bot; se o bot entrar em outro, trocar por DISCORD_GUILD_ID
     const [servidor] = await discord('/users/@me/guilds');
-    const cargo = (await discord(`/guilds/${servidor.id}/roles`)).find(c => c.name === NOME_CARGO);
-    if (!cargo) throw new Error(`cargo "${NOME_CARGO}" não existe no servidor ${servidor.id}`);
+    const cargos = await discord(`/guilds/${servidor.id}/roles`);
+    const cargo = cargos.find(c => c.name === NOME_CARGO);
+    if (!cargo) throw new Error(`cargo "${NOME_CARGO}" não existe no servidor ${servidor.id}; cargos: ${cargos.map(c => c.name).join(" | ")}`);
 
     const membros = await discord(`/guilds/${servidor.id}/members/search?query=${encodeURIComponent(usuario)}&limit=100`);
     const membro = membros.find(m => m.user.username.toLowerCase() === usuario);
@@ -30,6 +31,6 @@ module.exports = async (req, res) => {
     return res.status(200).send({ ok: true });
   } catch (e) {
     console.error('[cargo]', usuario, e.message); // aparece em Vercel → Logs
-    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.', motivo: e.message.slice(0, 300) }); // TEMP diagnóstico
+    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.', motivo: e.message.slice(0, 800) }); // TEMP diagnóstico
   }
 };
