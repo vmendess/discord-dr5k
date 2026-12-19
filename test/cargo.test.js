@@ -19,7 +19,7 @@ function discordFalso(rotas) {
 
 const servidor = {
   '/users/@me/guilds': { status: 200, body: [{ id: 'G1', name: 'Editores DR' }] },
-  '/guilds/G1/roles': { status: 200, body: [{ id: 'R0', name: '@everyone' }, { id: 'R1', name: 'Editor DR 5K' }] },
+  '/guilds/G1/roles': { status: 200, body: [{ id: 'R0', name: '@everyone' }, { id: 'R1', name: '🎬 Editores VIP' }, { id: 'R2', name: 'Editores' }] },
 };
 
 async function chamar(body) {

@@ -1,7 +1,7 @@
 // POST /api/cargo { discord_username } -> dá o cargo "Editor DR 5K" no servidor do bot.
 // Só precisa de DISCORD_BOT_TOKEN na Vercel; servidor e cargo são descobertos pelo bot.
 const API = 'https://discord.com/api/v10';
-const NOME_CARGO = 'Editor DR 5K';
+const NOME_CARGO = 'Editores VIP'; // no Discord é "🎬 Editores VIP"; compara sem o emoji
 
 async function discord(caminho, method = 'GET') {
   const r = await fetch(API + caminho, { method, headers: { Authorization: 'Bot ' + process.env.DISCORD_BOT_TOKEN } });
@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
     // ponytail: pega o primeiro servidor do bot; se o bot entrar em outro, trocar por DISCORD_GUILD_ID
     const [servidor] = await discord('/users/@me/guilds');
     const cargos = await discord(`/guilds/${servidor.id}/roles`);
-    const cargo = cargos.find(c => c.name === NOME_CARGO);
+    const cargo = cargos.find(c => c.name.replace(/[^\p{L}\p{N} ]/gu, '').trim() === NOME_CARGO);
     if (!cargo) throw new Error(`cargo "${NOME_CARGO}" não existe no servidor ${servidor.id}; cargos: ${cargos.map(c => c.name).join(" | ")}`);
 
     const membros = await discord(`/guilds/${servidor.id}/members/search?query=${encodeURIComponent(usuario)}&limit=100`);
