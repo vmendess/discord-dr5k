@@ -24,13 +24,13 @@ module.exports = async (req, res) => {
     const membros = await discord(`/guilds/${servidor.id}/members/search?query=${encodeURIComponent(usuario)}&limit=100`);
     const membro = membros.find(m => m.user.username.toLowerCase() === usuario);
     if (!membro) {
-      return res.status(404).send({ erro: 'Não achei esse usuário no servidor. Entre no servidor do Discord primeiro e confira o nome de usuário (não o apelido).', achados: membros.map(m => m.user.username) }); // TEMP diagnóstico
+      return res.status(404).send({ erro: 'Não achei esse usuário no servidor. Entre no servidor do Discord primeiro e confira o nome de usuário (não o apelido).' });
     }
 
     await discord(`/guilds/${servidor.id}/members/${membro.user.id}/roles/${cargo.id}`, 'PUT');
     return res.status(200).send({ ok: true });
   } catch (e) {
     console.error('[cargo]', usuario, e.message); // aparece em Vercel → Logs
-    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.', motivo: e.message.slice(0, 800) }); // TEMP diagnóstico
+    return res.status(502).send({ erro: 'Não consegui liberar seu acesso agora. Chame o suporte.' });
   }
 };
